@@ -170,8 +170,8 @@ importers:
         specifier: ^4.4.1
         version: 4.4.1
       '@lucide/vue':
-        specifier: ^1.83.0
-        version: 1.83.0(vue@3.5.5)
+        specifier: 1.82.0
+        version: 1.82.0(vue@3.5.5)
       vue:
         specifier: ^3.4.37
         version: 3.5.5
@@ -400,8 +400,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.25':
     resolution: {integrity: sha512-vNk6aEwybGtawWmy/PzwnGDOjCkLWSD2wqvjGGAgOAwCGWySYXfYoxt00IJkTF+8Lb57DwOb3Aa0o9CApepiYQ==}
 
-  '@lucide/vue@1.83.0':
-    resolution: {integrity: sha512-L8i4Dq7u/9+txYu9jvrxoOG+DXHoQn2wl+B1Uc1WYyNjPLCkJHl+bZ115b0cFoW9TzGLx6ok/zqtgLceCVJR7w==}
+  '@lucide/vue@1.82.0':
+    resolution: {integrity: sha512-Wd9UJqVTF1Q0RxEseQfD/46dBXLAgbRXdx1LI0XZTcoIWSAkjQRz7OC7b+fhl8t+tMwlH9U24WYLG6hX/zKO3Q==}
     peerDependencies:
       vue: '>=3.0.1'
 
@@ -1323,7 +1323,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.0
 
-  '@lucide/vue@1.83.0(vue@3.5.5)':
+  '@lucide/vue@1.82.0(vue@3.5.5)':
     dependencies:
       vue: 3.5.5
 

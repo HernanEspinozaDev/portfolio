@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
-    "@lucide/vue": "^1.83.0",
+    "@lucide/vue": "1.82.0",
     "vue": "^3.4.37"
   },
   "devDependencies": {
