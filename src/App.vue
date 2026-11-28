@@ -1,49 +1,44 @@
 <template>
-  <div class="bg-[#111827] min-h-screen">
-    <!-- Wrap components in Suspense to handle loading -->
-     <Suspense>
-      <template #default>
-        <!-- Wrap all Components inside a single root element -->
-         <div>
-            <NavBar />
-            <HeroSection />
-            <ServicesSection />
-            <AboutSection />
-            <ExperienceAndSkills />
-            <LatestProjSection />
-            <ContactSection />
-            <Footer />
-            <BackToTop />
-      </div>
-    </template>
+  <Suspense>
+    <div>
+      <a class="skip-link" href="#top">Saltar al contenido</a>
+      <NavBar @open-cv="cvDialog.open()" />
+      <main id="top" tabindex="-1">
+        <HeroSection @open-cv="cvDialog.open()" />
+        <LatestProjSection />
+        <ServicesSection />
+        <AboutSection />
+        <ExperienceAndSkills />
+        <ContactSection />
+      </main>
+      <Footer />
+      <BackToTop />
+      <PdfDialog ref="cvDialog" title="Currículum de Hernán Espinoza" :url="cvUrl" :filename="cvFilename" />
+    </div>
     <template #fallback>
-      <div class="flex justify-center items-center min-h-screen">
-          <loadingSpinner />
+      <div class="grid min-h-screen place-items-center" role="status">
+        <LoadingSpinner />
       </div>
     </template>
   </Suspense>
-  </div>
 </template>
 
 <script setup>
- import { defineAsyncComponent } from 'vue';
-//Import Components Asynchronously
-const NavBar = defineAsyncComponent(()=>import('@/components/NavBar.vue'));
-const HeroSection = defineAsyncComponent(()=>import('@/components/HeroSection.vue'));
-const ServicesSection = defineAsyncComponent(()=>import('@/components/ServicesSection.vue'));
-const AboutSection = defineAsyncComponent(()=>import('@/components/AboutSection.vue'));
-const LatestProjSection = defineAsyncComponent(()=>import('@/components/LatestProjSection.vue'));
-const ExperienceAndSkills = defineAsyncComponent(()=>import('@/components/ExperienceAndSkills.vue'));
-const ContactSection = defineAsyncComponent(()=>import('@/components/ContactSection.vue'));
-const Footer = defineAsyncComponent(()=>import('@/components/Footer.vue'));
-const BackToTop = defineAsyncComponent(()=>import('@/components/BackToTop.vue'));
-import loadingSpinner from './components/loadingSpinner.vue';
+import { defineAsyncComponent, ref } from 'vue';
+import NavBar from './components/NavBar.vue';
+import HeroSection from './components/HeroSection.vue';
+import PdfDialog from './components/PdfDialog.vue';
+import Footer from './components/Footer.vue';
+import BackToTop from './components/BackToTop.vue';
+import LoadingSpinner from './components/loadingSpinner.vue';
+import cvUrl from './assets/CV_Hernan_Espinoza_Software_Cloud_Engineer.pdf';
+
+const LatestProjSection = defineAsyncComponent(() => import('./components/LatestProjSection.vue'));
+const ServicesSection = defineAsyncComponent(() => import('./components/ServicesSection.vue'));
+const AboutSection = defineAsyncComponent(() => import('./components/AboutSection.vue'));
+const ExperienceAndSkills = defineAsyncComponent(() => import('./components/ExperienceAndSkills.vue'));
+const ContactSection = defineAsyncComponent(() => import('./components/ContactSection.vue'));
+
+const cvDialog = ref(null);
+const cvFilename = 'CV_Hernan_Espinoza_Software_Cloud_Engineer.pdf';
 </script>
-<style>
-
-*{
-  scrollbar-width: thin;
-  scrollbar-color: #111827 #f1f1f1;
-}
-</style>
-

@@ -1,37 +1,28 @@
-<!-- ScrollToTopButton.vue -->
 <template>
-    <button 
-        v-if="isVisible" 
-        @click="scrollToTop" 
-        class="fixed bottom-4 right-4 z-50 bg-gradient-to-r from-primary to-pink-500 text-white
-        rounded-full w-12 h-12 flex items-center justify-center text-xl cursor-pointer transition-opacity duration-300 hover:bg-blue-600"
-    >
-        ↥
-    </button>
+  <button v-if="isVisible" type="button" class="button icon-button fixed bottom-4 right-4 z-30"
+    aria-label="Volver arriba" @click="scrollToTop"
+  ><ArrowUp :size="19" aria-hidden="true" /></button>
 </template>
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
+import { ArrowUp } from '@lucide/vue';
 
 const isVisible = ref(false);
 
-const handleScroll = () => {
-    isVisible.value = window.scrollY > 300;
+function handleScroll() {
+  isVisible.value = window.scrollY > 300;
 }
 
-const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+function scrollToTop() {
+  document.getElementById('top').focus({ preventScroll: true });
+  window.scrollTo({ top: 0 });
 }
 
 onMounted(() => {
-    window.addEventListener('scroll', handleScroll);
+  handleScroll();
+  window.addEventListener('scroll', handleScroll, { passive: true });
 });
 
-onUnmounted(() => {
-    window.removeEventListener('scroll', handleScroll);
-});
+onUnmounted(() => window.removeEventListener('scroll', handleScroll));
 </script>
-
-<style scoped>
-/* Puedes agregar estilos adicionales si es necesario */
-</style>

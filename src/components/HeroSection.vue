@@ -1,114 +1,68 @@
 <template>
-    <section class="relative w-full" data-aos="zoom-in-up">
-        <div class="absolute top-0 inset-x-0 h-64 flex items-start">
-            <div class="h-24 w-2/3 bg-gradient-to-br from-[#570cac] blur-2xl invisible opacity-40"></div>
-            <div class="h-20 w-3/5 bg-gradient-to-r from-[#670ccf] opacity-40 blur-2xl"></div>
-        </div>
-        <div class="w-full px-5 sm:px-8 md:px-12 lg:px-8 max-w-screen-lg lg:max-w-screen-xl mx-auto relative">
-            <div class="grid gap-10 xl:gap-14 relative pt-24 max-w-2xl md:max-w-3xl mx-auto">
-                <div class="py-6 text-center">
-                    <h1 class="pt-4 text-white font-bold text-4xl md:text-5xl lg:text-6xl">
-                        Hola, soy <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-pink-500">
-                            Hernán Espinoza
-                        </span> 😁
-                    </h1>
-                    <p class="text-gray-300 pt-8 mx-auto max-w-xl">
-                        Analista Programador, desarrollador web fullstack y móvil.<br>
-                        Con experiencia práctica demostrable en Python, React Native, desarrollo web y AWS.
-                    </p>
+  <section class="shell border-b border-[var(--border)] pb-16 pt-12 lg:pb-24 lg:pt-20" aria-labelledby="hero-title">
+    <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="flex flex-col gap-6 lg:col-span-7">
+        <ul class="flex flex-wrap gap-2.5 text-xs font-medium">
+          <li v-for="{ label, icon } in highlights" :key="label" class="panel inline-flex items-center gap-1.5 !rounded-full px-3 py-1">
+            <component :is="icon" :size="14" class="text-[var(--accent)]" aria-hidden="true" />
+            {{ label }}
+          </li>
+        </ul>
 
-                    <div class="flex items-center justify-center gap-3 pt-9 flex-col sm:flex-row">
-                        <button 
-                            @click="scrollToSection('#contact')" 
-                            class="px-6 md:px-7 py-3 rounded-full relative group w-full sm:w-max flex justify-center">
-                            <span class="absolute inset-0 rounded-3xl group-hover:scale-105 origin-center transition-all ease-in-out bg-primary border-2 border-transparent"></span>
-                            <span class="relative flex items-center justify-center text-white">Contáctame</span>
-                        </button>
-                        <button 
-                            @click="openCVModal"
-                            class="border border-primary px-6 md:px-7 py-3 rounded-full relative group w-full sm:w-max flex justify-center text-primary hover:scale-105 transition-all ease-in-out"
-                        >
-                            Descargar CV
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+        <h1 id="hero-title" class="max-w-[17em] text-balance text-[30px] font-bold leading-[1.14] tracking-[-.025em] lg:text-[44px]">
+          Desarrollo full-stack, infraestructura cloud y flujos de ingeniería con IA.
+        </h1>
+        <p class="max-w-[61ch] text-pretty leading-[1.65] text-[var(--secondary)]">
+          Soy Hernán Espinoza, ingeniero en informática. Construyo APIs y aplicaciones con Go, Next.js y PostgreSQL, y las llevo a producción con AWS, Linux y Docker. Integro agentes y herramientas MCP en flujos de desarrollo y validación.
+        </p>
 
-    <!-- CV Modal -->
-    <Teleport to="body" v-if="showCVModal">
-        <div 
-            class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
-            @click.self="closeCVModal"
-        >
-            <div class="bg-gray-900 rounded-lg shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col">
-                <!-- Header -->
-                <div class="flex items-center justify-between p-4 sm:p-6 border-b border-gray-700">
-                    <h2 class="text-white text-lg sm:text-xl font-semibold">Mi CV</h2>
-                    <div class="flex items-center gap-3">
-                        <button 
-                            @click="downloadCV"
-                            class="bg-primary text-white px-4 py-2 rounded hover:bg-primary/80 transition-colors text-sm sm:text-base"
-                        >
-                            Descargar
-                        </button>
-                        <button 
-                            @click="closeCVModal"
-                            class="text-gray-400 hover:text-white text-2xl transition-colors"
-                            aria-label="Cerrar modal"
-                        >
-                            ×
-                        </button>
-                    </div>
-                </div>
-                
-                <!-- PDF Container -->
-                <div class="flex-1 overflow-auto">
-                    <iframe 
-                        :src="cvPdfUrl"
-                        class="w-full h-full min-h-[500px]"
-                        title="CV Hernán Espinoza"
-                    ></iframe>
-                </div>
-            </div>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a class="button button-primary" href="#projects">Ver proyectos <ArrowDown :size="16" aria-hidden="true" /></a>
+          <a class="button" href="#contact">Contáctame</a>
+          <button class="button" type="button" @click="$emit('open-cv')">Ver CV</button>
+          <div class="flex items-center gap-1 border-l border-[var(--border)] pl-2">
+            <a class="inline-flex min-h-9 items-center gap-1.5 rounded px-2 text-xs font-medium text-[var(--secondary)] hover:bg-[var(--subtle)] hover:text-[var(--accent)]"
+              href="https://github.com/HernanEspinozaDev" target="_blank" rel="noopener noreferrer">
+              <CodeXml :size="16" aria-hidden="true" /> GitHub
+            </a>
+            <a class="inline-flex min-h-9 items-center gap-1.5 rounded px-2 text-xs font-medium text-[var(--secondary)] hover:bg-[var(--subtle)] hover:text-[var(--accent)]"
+              href="https://www.linkedin.com/in/hernanespinozadev/" target="_blank" rel="noopener noreferrer">
+              <BriefcaseBusiness :size="16" aria-hidden="true" /> LinkedIn
+            </a>
+          </div>
         </div>
-    </Teleport>
+      </div>
+
+      <article class="panel overflow-hidden lg:col-span-5">
+        <div class="h-1 bg-[var(--accent)]" aria-hidden="true"></div>
+        <header class="border-b border-[var(--border)] bg-[var(--canvas)] px-6 py-4">
+          <h2 class="eyebrow !text-[var(--ink)]">Perfil técnico <span aria-hidden="true">/</span> Hernán Espinoza</h2>
+        </header>
+        <dl class="divide-y divide-[var(--border)] px-6">
+          <div v-for="{ label, value } in profile" :key="label" class="flex flex-col gap-1 py-4">
+            <dt class="text-xs font-medium text-[var(--muted)]">{{ label }}</dt>
+            <dd class="mono">{{ value }}</dd>
+          </div>
+        </dl>
+      </article>
+    </div>
+  </section>
 </template>
 
 <script setup>
-import { ref } from 'vue';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
+import { ArrowDown, Cloud, Cpu, CodeXml, GraduationCap, BriefcaseBusiness } from '@lucide/vue';
 
-AOS.init();
+defineEmits(['open-cv']);
 
-const showCVModal = ref(false);
-const cvPdfUrl = new URL('../assets/CV Hernán Espinoza Ing. Informática.pdf', import.meta.url).href;
-
-const scrollToSection = (href) => {
-    const section = document.querySelector(href);
-    if (section) {
-        section.scrollIntoView({ behavior: 'smooth' });
-    }
-};
-
-const openCVModal = () => {
-    showCVModal.value = true;
-    document.body.style.overflow = 'hidden';
-};
-
-const closeCVModal = () => {
-    showCVModal.value = false;
-    document.body.style.overflow = 'auto';
-};
-
-const downloadCV = () => {
-    const link = document.createElement('a');
-    link.href = cvPdfUrl;
-    link.download = 'Hernán_Espinoza_-_Analista_Programador.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-};
+const highlights = [
+  { label: 'Ingeniero en Informática', icon: GraduationCap },
+  { label: 'Cloud y DevOps', icon: Cloud },
+  { label: 'Orquestación de agentes', icon: Cpu },
+];
+const profile = [
+  { label: 'Stack principal', value: 'Go · Next.js · TypeScript · PostgreSQL' },
+  { label: 'Cloud y sistemas', value: 'AWS · Linux · Docker · CI/CD' },
+  { label: 'IA aplicada', value: 'MCP · Subagentes · Skills personalizados' },
+  { label: 'Ubicación', value: 'Cartagena / Santiago, Chile' },
+];
 </script>
