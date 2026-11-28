@@ -1,4 +1,3 @@
-import portfolioImage from '../assets/portafolio.png';
 import notasImage from '../assets/notasrustweb.webp';
 import pasteleriaImage from '../assets/pasteleria-hijitos.webp';
 
@@ -91,7 +90,7 @@ export const projects = [
     title: 'Portafolio',
     category: 'web',
     summary: 'Sitio personal con proyectos, credenciales, currículum y formulario de contacto.',
-    image: portfolioImage,
+    image: import.meta.env.BASE_URL + 'portafolio.png',
     imageAlt: 'Captura de la portada del portafolio de Hernán Espinoza',
     stack: ['Vue.js', 'Vite', 'Tailwind CSS'],
     architecture: 'Sitio de una página en Vue 3, compilado con Vite y estilizado con Tailwind CSS.',

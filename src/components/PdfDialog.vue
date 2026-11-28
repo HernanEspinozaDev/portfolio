@@ -1,5 +1,5 @@
 <template>
-  <Teleport to="body">
+  <Teleport to="#dialogs">
     <dialog ref="dialog" class="dialog panel pdf-dialog" aria-label="Visor de documentos" @click.self="close" @close="isOpen = false">
       <div class="pdf-layout">
         <header class="flex items-center justify-between gap-3 border-b border-[var(--border)] p-4 sm:px-6">

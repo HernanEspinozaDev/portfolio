@@ -49,7 +49,7 @@
       </form>
     </div>
 
-    <Teleport to="body">
+    <Teleport to="#dialogs">
       <dialog ref="confirmationDialog" class="dialog panel max-w-sm" aria-labelledby="contact-confirmation" @click.self="confirmationDialog.close()">
         <div class="p-6">
           <CheckCircle2 :size="24" aria-hidden="true" class="mb-3 text-[var(--success)]" />

@@ -7,6 +7,7 @@ export default defineConfig({
   base: '/',
   
   plugins: [vue()],
+  build: { cssCodeSplit: false },
   
   resolve: {
     alias: {

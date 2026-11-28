@@ -96,7 +96,7 @@
       </article>
     </div>
 
-    <Teleport to="body">
+    <Teleport to="#dialogs">
       <dialog ref="caseDialog" class="dialog panel" aria-labelledby="case-title" @click.self="caseDialog.close()">
         <template v-if="activeProject">
           <header class="flex items-start justify-between gap-4 border-b border-[var(--border)] p-5 sm:p-6">

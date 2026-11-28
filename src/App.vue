@@ -31,7 +31,6 @@ import PdfDialog from './components/PdfDialog.vue';
 import Footer from './components/Footer.vue';
 import BackToTop from './components/BackToTop.vue';
 import LoadingSpinner from './components/loadingSpinner.vue';
-import cvUrl from './assets/CV_Hernan_Espinoza_Software_Cloud_Engineer.pdf';
 
 const LatestProjSection = defineAsyncComponent(() => import('./components/LatestProjSection.vue'));
 const ServicesSection = defineAsyncComponent(() => import('./components/ServicesSection.vue'));
@@ -40,5 +39,6 @@ const ExperienceAndSkills = defineAsyncComponent(() => import('./components/Expe
 const ContactSection = defineAsyncComponent(() => import('./components/ContactSection.vue'));
 
 const cvDialog = ref(null);
+const cvUrl = import.meta.env.BASE_URL + 'cv.pdf';
 const cvFilename = 'CV_Hernan_Espinoza_Software_Cloud_Engineer.pdf';
 </script>

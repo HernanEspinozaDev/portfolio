@@ -6,7 +6,7 @@
   "packageManager": "pnpm@12.15.0",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.js --outDir node_modules/.cache/portfolio-prerender --emptyOutDir && node scripts/prerender.js",
     "preview": "vite preview",
     "deploy": "pnpm run build && gh-pages -d dist"
   },

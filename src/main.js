@@ -1,5 +1,7 @@
-import { createApp } from 'vue'
-import './style.css'
-import App from './App.vue'
+import { createApp, createSSRApp } from 'vue';
+import './style.css';
+import App from './App.vue';
 
-createApp(App).mount('#app')
+const root = document.getElementById('app');
+const createPortfolioApp = root.firstElementChild ? createSSRApp : createApp;
+createPortfolioApp(App).mount(root);
